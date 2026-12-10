@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка до служби підтримки</title>
+  <style>
+    body { font: 16px Arial, sans-serif; max-width: 620px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin: 14px 0 6px; }
+    input, select, textarea, button { box-sizing: border-box; width: 100%; padding: 10px; }
+    button { margin-top: 16px; cursor: pointer; }
+    #result { margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Заявка до служби підтримки</h1>
+
+  <form id="request-form">
+    <label for="name">Ім’я</label>
+    <input id="name" name="name" required>
+
+    <label for="email">Електронна пошта</label>
+    <input id="email" name="email" type="email" required>
+
+    <label for="category">Тип запиту</label>
+    <select id="category" name="category" required>
+      <option value="">Оберіть тип</option>
+      <option>Помилка на порталі</option>
+      <option>Оновлення сторінки</option>
+      <option>Публікація новини</option>
+    </select>
+
+    <label for="details">Опис запиту</label>
+    <textarea id="details" name="details" rows="5" required></textarea>
+
+    <button type="submit">Надіслати заявку</button>
+  </form>
+
+  <p id="result" role="status"></p>
+
+  <script>
+    const form = document.querySelector("#request-form");
+    const result = document.querySelector("#result");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const request = {
+        id: `REQ-${Date.now()}`,
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        category: form.category.value,
+        details: form.details.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      const requests = JSON.parse(localStorage.getItem("supportRequests") || "[]");
+      requests.push(request);
+      localStorage.setItem("supportRequests", JSON.stringify(requests));
+
+      result.textContent = `Тестову заявку ${request.id} збережено.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
